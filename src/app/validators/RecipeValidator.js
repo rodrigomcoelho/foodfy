@@ -162,7 +162,7 @@ class RecipeValidator
       return res.render('./recipes/index', { recipe, error: 'Receita não encontrada' });
 
     if (userId != recipe.user_id && !isAdmin)
-      return res.redirect('back');
+      return res.redirect(req.get('Referrer') || '/');
 
     return next();
   }
