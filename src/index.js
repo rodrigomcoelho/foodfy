@@ -18,6 +18,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
 app.use(methodOverride('_method'));
+// Express 5 leaves req.body undefined when there is no body to parse
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 app.use(routes);
 
 app.set('view engine', 'njk');

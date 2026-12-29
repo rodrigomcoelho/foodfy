@@ -1,6 +1,6 @@
 require('dotenv/config');
 const { hash } = require('bcryptjs');
-const faker = require('faker');
+const { faker } = require('@faker-js/faker');
 
 const User = require('./src/app/models/User');
 const Recipe = require('./src/app/models/Recipe');
@@ -19,7 +19,7 @@ async function createUsers() {
   while (users.length < totalUsers) {
     users.push(
       {
-        name: faker.name.firstName(),
+        name: faker.person.firstName(),
         email: faker.internet.email(),
         password,
         is_admin: Math.random() > 0.5
@@ -35,7 +35,7 @@ async function createChefs() {
   let chefs = [];
 
   while (chefs.length < TotalChefs) {
-    chefs.push({ name: faker.name.firstName() });
+    chefs.push({ name: faker.person.firstName() });
   }
 
   const chefsPromise = chefs.map(chef => LoadChef.createOne(chef));
@@ -50,7 +50,7 @@ async function createRecipes() {
     recipes.push(
       {
         chef_id: chefIds[Math.floor(Math.random() * TotalChefs)],
-        title: faker.name.title(),
+        title: faker.person.jobTitle(),
         user_id: usersIds[Math.floor(Math.random() * totalUsers)],
         ingredients: [
           faker.lorem.paragraph(Math.ceil(Math.random() * 2)),
